@@ -33,7 +33,7 @@ export const training: Programme[] = [
     detail: "Completed the TalentNext Java Full Stack training programme.",
   },
   {
-    period: "Oct to Dec 2025",
+    period: "Jul to Sep 2025",
     title: "Android developer virtual internship",
     org: "AICTE and EduSkills, supported by Google for Developers",
     detail:
