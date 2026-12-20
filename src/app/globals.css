@@ -8,8 +8,8 @@
   --ground: #0a1022;
   --raised: #111a33;
   --ink: #f3eee3;
-  --muted: #abb1c5;
-  --faint: #8a91a8;
+  --muted: #bcc2d4;
+  --faint: #9fa6bb;
   --line: rgb(243 238 227 / 0.13);
   --line-strong: rgb(243 238 227 / 0.28);
   --accent: #8ea4ff;
@@ -25,8 +25,8 @@
   --ground: #efeae0;
   --raised: #e6e0d3;
   --ink: #10172c;
-  --muted: #495066;
-  --faint: #5d6479;
+  --muted: #40475c;
+  --faint: #565d72;
   --line: rgb(16 23 44 / 0.15);
   --line-strong: rgb(16 23 44 / 0.34);
   --accent: #2a44d4;
@@ -39,25 +39,11 @@
 [data-tone="night"] {
   --ground: #0a1022;
   --ink: #f3eee3;
-  --muted: #abb1c5;
-  --faint: #8a91a8;
+  --muted: #bcc2d4;
+  --faint: #9fa6bb;
   --line: rgb(243 238 227 / 0.13);
   --line-strong: rgb(243 238 227 / 0.28);
   --accent: #8ea4ff;
-  background: var(--ground);
-  color: var(--ink);
-}
-
-[data-tone="signal"] {
-  --ground: #2f4ae0;
-  --ink: #f8f4ea;
-  --muted: #dde2ff;
-  --line: rgb(255 255 255 / 0.22);
-  --line-strong: rgb(255 255 255 / 0.5);
-  --accent: #ffffff;
-  --action: #f3eee3;
-  --action-hover: #ffffff;
-  --on-action: #10172c;
   background: var(--ground);
   color: var(--ink);
 }
@@ -132,9 +118,10 @@
 @layer components {
   .shell {
     width: 100%;
-    max-width: 96rem;
+    /* 1240px of content plus the side padding. */
+    max-width: 82.5rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 4rem);
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
   }
 
   /* Display text uses the width axis of Mona Sans, not a second typeface. */
@@ -143,35 +130,31 @@
   }
 
   .name {
-    font-stretch: 125%;
+    font-stretch: 118%;
     font-weight: 620;
-    /* Sized so the name fills the column: two lines on phones, one above. */
-    font-size: min(14.3vw, 6rem);
-    line-height: 0.94;
-    letter-spacing: -0.035em;
-  }
-  @media (min-width: 40rem) {
-    .name {
-      font-size: min(10vw, 9.65rem);
-    }
+    /* Always one line: the whole name is about 9.3em wide, so it scales with its column. */
+    white-space: nowrap;
+    font-size: min(10.5cqi, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.018em;
   }
 
   .title-xl {
     text-wrap: balance;
     font-stretch: 116%;
     font-weight: 600;
-    font-size: clamp(2.1rem, 4.6vw, 4.25rem);
-    line-height: 1.04;
-    letter-spacing: -0.026em;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.014em;
   }
 
   .title-lg {
     text-wrap: balance;
     font-stretch: 112%;
     font-weight: 600;
-    font-size: clamp(1.7rem, 3vw, 2.75rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
   }
 
   .title-md {
@@ -179,7 +162,7 @@
     font-weight: 600;
     font-size: clamp(1.25rem, 1.7vw, 1.5rem);
     line-height: 1.25;
-    letter-spacing: -0.011em;
+    letter-spacing: -0.004em;
   }
 
   .lead {
@@ -243,51 +226,6 @@
     text-decoration-color: currentColor;
   }
 
-  .segment {
-    display: flex;
-    align-items: center;
-    min-height: 2.25rem;
-    padding-inline: 1rem;
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    font-weight: 550;
-    color: var(--muted);
-    cursor: pointer;
-    transition:
-      background-color var(--fast),
-      color var(--fast);
-  }
-  .segment:hover {
-    color: var(--ink);
-  }
-  .segment:has(:checked) {
-    background: var(--ink);
-    color: var(--ground);
-  }
-  .segment:has(:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  .key-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .key-item::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: var(--key);
-  }
-  .key-ring::before {
-    width: 0.8rem;
-    height: 0.8rem;
-    border: 2px solid var(--key);
-    background: #5b7dff;
-  }
-
   .tick {
     appearance: none;
     flex: none;
@@ -338,21 +276,17 @@
   .nav-link[aria-current] {
     color: var(--ink);
   }
-  /* The active section wears the blue bead from the hero figure. */
   .nav-link::after {
     content: "";
     position: absolute;
-    bottom: 0.3rem;
-    left: 50%;
-    width: 5px;
-    height: 5px;
-    border-radius: 999px;
-    background: #5b7dff;
-    transform: translateX(-50%) scale(0);
-    transition: transform 260ms var(--ease-out);
+    inset: auto 0 0.4rem;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 220ms var(--ease-out);
   }
   .nav-link[aria-current]::after {
-    transform: translateX(-50%) scale(1);
+    transform: none;
   }
 
   .shot {
@@ -367,26 +301,6 @@
   a:hover .shot img {
     transform: scale(1.012);
   }
-
-  /*
-    Scroll reveal in CSS alone. Content is fully visible by default, so nothing
-    is hidden from readers, crawlers or browsers without scroll timelines.
-  */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .rise {
-        animation: rise linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 55%;
-      }
-    }
-  }
-}
-
-@keyframes rise {
-  from {
-    transform: translateY(2.25rem);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -399,37 +313,316 @@
 }
 
 @layer components {
-  /* Timeline entries are beads on a thread, newest first. */
-  .thread-item {
-    position: relative;
-    padding: 0 0 2.25rem 2rem;
+  .more > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    font-weight: 550;
+    cursor: pointer;
+    list-style: none;
   }
-  .thread-item::before {
-    content: "";
-    position: absolute;
-    top: 0.6rem;
-    bottom: -0.6rem;
-    left: 4px;
-    width: 1px;
-    background: var(--line-strong);
-  }
-  .thread-item:last-child {
-    padding-bottom: 0;
-  }
-  .thread-item:last-child::before {
+  .more > summary::-webkit-details-marker {
     display: none;
   }
-  .thread-item::after {
+  .more > summary::after {
     content: "";
-    position: absolute;
-    top: 0.5rem;
-    left: 0;
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    background: #b2b8ce;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.25rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 200ms var(--ease-out);
   }
-  .thread-item:first-child::after {
-    background: #5b7dff;
+  .more[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  /* Opens beside the nav once the hero, and its resume button, has gone. */
+  .resume-slot {
+    visibility: hidden;
+    overflow: clip;
+    overflow-clip-margin: 6px;
+    max-width: 0;
+    /* Cancels the flex gap, so the nav sits flush right while this is closed. */
+    margin-left: -1.75rem;
+    opacity: 0;
+    transition:
+      max-width 260ms var(--ease-out),
+      margin 260ms var(--ease-out),
+      opacity 200ms,
+      visibility 260ms;
+  }
+  .resume-slot[data-open] {
+    visibility: visible;
+    max-width: 7rem;
+    margin-left: 0;
+    opacity: 1;
+  }
+}
+
+/*
+  Project demos. Three depths: the interface, any markers above it, and the
+  interactive panel in front. Without a mouse, or with reduced motion, the scene lies flat.
+*/
+@layer components {
+  .demo-scene {
+    container-type: inline-size;
+    perspective: 1400px;
+  }
+  .demo-stage {
+    position: relative;
+    transform-style: preserve-3d;
+    color: #12263b;
+  }
+  .demo-window {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e6ede4;
+    box-shadow:
+      0 2px 0 #b9c5cf,
+      0 5px 0 #7d8b9a,
+      0 30px 36px -14px rgb(0 0 0 / 0.65);
+  }
+  .demo-map-frame {
+    overflow: hidden;
+  }
+  /* Phones see a closer crop, which keeps the place names readable. */
+  .demo-map,
+  .demo-pins {
+    aspect-ratio: 790 / 468;
+    width: 120%;
+  }
+  .demo-map {
+    position: relative;
+  }
+  .demo-pins-layer {
+    position: absolute;
+    inset: 2.5rem 0 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .demo-pins {
+    position: relative;
+  }
+  .demo-route {
+    stroke: #12263b;
+    stroke-width: 3;
+    stroke-dasharray: 2 9;
+    stroke-linecap: round;
+  }
+  .demo-request {
+    stroke: #2a44d4;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.05;
+  }
+  .demo-stage[data-phase="requesting"] .demo-request,
+  .demo-stage[data-phase="locked"] .demo-request,
+  .demo-stage[data-phase="done"] .demo-request {
+    stroke-dashoffset: 0;
+    transition:
+      stroke-dashoffset 1s cubic-bezier(0.45, 0, 0.3, 1),
+      stroke 300ms,
+      opacity 300ms;
+  }
+  .demo-stage [data-outcome="won"] .demo-request {
+    stroke: #00806f;
+  }
+  .demo-stage [data-outcome="lost"] .demo-request {
+    opacity: 0;
+  }
+
+  .demo-pin,
+  .demo-team {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin: -1rem 0 0 -1rem;
+    border: 2px solid white;
+    border-radius: 999px;
+    color: white;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    box-shadow: 0 7px 8px -2px rgb(18 38 59 / 0.5);
+    transition: background-color 300ms;
+  }
+  .demo-pin {
+    background: #c22f45;
+  }
+  .demo-pin[data-lost] {
+    background: #5b6878;
+  }
+  .demo-team {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -1.25rem 0 0 -1.25rem;
+    border-radius: 9px;
+    background: #12263b;
+  }
+  .demo-team[data-assigned] {
+    background: #00806f;
+  }
+
+  .demo-panel {
+    position: relative;
+    margin: -0.2rem 0.75rem 0;
+    padding: 0.9rem 1rem 1rem;
+    border-radius: 10px;
+    background: white;
+    box-shadow:
+      0 0 0 1px rgb(18 38 59 / 0.08),
+      0 16px 22px -10px rgb(0 0 0 / 0.5);
+  }
+  .demo-letter {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    background: #c22f45;
+    color: white;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .demo-status {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-left: auto;
+    font-size: 0.875rem;
+    text-align: right;
+    white-space: nowrap;
+    color: #4b5b6e;
+  }
+  /* Very narrow phones: the status takes its own line, so results never reflow the panel. */
+  @media (max-width: 23rem) {
+    .demo-panel li {
+      flex-wrap: wrap;
+      row-gap: 0.15rem;
+    }
+    .demo-status {
+      flex-basis: 100%;
+      margin-left: 2.35rem;
+    }
+  }
+  .demo-status[data-state="won"] {
+    font-weight: 650;
+    color: #00695d;
+  }
+  .demo-status[data-state="lost"] {
+    font-weight: 650;
+    color: #9c2136;
+  }
+  .demo-run {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: 0.8rem;
+    border-radius: 999px;
+    background: #2a44d4;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--fast);
+  }
+  .demo-run:hover {
+    background: #1d33ac;
+  }
+  .demo-run:focus-visible {
+    outline-color: #2a44d4;
+  }
+  .demo-run[aria-disabled="true"] {
+    background: #5b6878;
+    cursor: default;
+  }
+
+  /* Smaller controls inside a panel: toggles, categories and a search box. */
+  .demo-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.85rem;
+    border: 1.5px solid #8d9bab;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition:
+      background-color var(--fast),
+      border-color var(--fast);
+  }
+  .demo-choice:hover {
+    border-color: #12263b;
+  }
+  .demo-choice[aria-pressed="true"] {
+    border-color: #2a44d4;
+    background: #2a44d4;
+    color: white;
+  }
+  .demo-field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 1.5px solid #8d9bab;
+    border-radius: 6px;
+    background: white;
+    font-size: 1rem;
+  }
+  .demo-field::placeholder {
+    color: #5b6878;
+    opacity: 1;
+  }
+  .demo-panel :focus-visible {
+    outline-color: #2a44d4;
+  }
+  .demo-panel .tick {
+    border-color: #6c7b8c;
+  }
+  .demo-panel .tick:checked {
+    border-color: #2a44d4;
+    background-color: #2a44d4;
+  }
+
+  /* The panel floats over the map only where it leaves both incidents in view. */
+  @container (min-width: 34rem) {
+    .demo-map,
+    .demo-pins {
+      width: 100%;
+    }
+    .demo-panel {
+      position: absolute;
+      right: -0.75rem;
+      bottom: -1.25rem;
+      width: min(21rem, 56%);
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .demo-stage {
+      transform: rotateX(var(--rx, 1.5deg)) rotateY(var(--ry, -2.5deg));
+      transition: transform 260ms ease-out;
+    }
+    @container (min-width: 34rem) {
+      .demo-pins-layer {
+        overflow: visible;
+        transform: translateZ(22px);
+      }
+    }
+    /* Cancels the tilt, so the text a visitor reads and clicks stays level. */
+    .demo-panel {
+      transform: translateZ(46px) rotateY(calc(-1 * var(--ry, -2.5deg))) rotateX(calc(-1 * var(--rx, 1.5deg)));
+      transition: transform 260ms ease-out;
+    }
   }
 }

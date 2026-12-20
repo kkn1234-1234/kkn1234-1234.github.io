@@ -1,13 +1,15 @@
 # Marla Karthikeyan, portfolio
 
-Personal site with two project case studies, a research page and a downloadable resume.
+Personal site of a full-stack software developer, with two project case studies and a downloadable resume.
 Built with Next.js (App Router), React, TypeScript and Tailwind CSS. Every page is static; the only server code is the optional contact form.
 
-![Social image showing the name and the bead figure](public/opengraph-image.png)
+![Social image showing the name, the role and the ResQNet dispatch panel](public/opengraph-image.png)
 
 ## The idea
 
-The figure on the home page shows why a perfect model score can mislead. Each thread is a video of one person and each bead is a frame. Split the frames at random and most test frames have a near-identical training frame. Split by person and none do. The data is simulated and the percentages are measured from that simulation.
+The first screen shows a problem and lets visitors try the solution. Two coordinators request the same rescue team, and only one request succeeds. It illustrates the row lock ResQNet uses. The demo runs entirely in the browser with fictional incidents and never contacts a service.
+
+The bill splitter carries the idea into TabMates: change who shared a bill, and the shares still add up to the last paisa.
 
 ## Run it locally
 
@@ -37,10 +39,9 @@ Text lives in `src/content`, so most updates need no component changes.
 | --- | --- |
 | Name, role, email, links, hero, About, availability | `src/content/site.ts` |
 | Projects and case studies | `src/content/projects.ts` |
-| Research summaries and patent | `src/content/research.ts` |
-| Full facial paralysis study | `src/app/research/facial-paralysis/page.tsx` |
 | Education, internships, certifications | `src/content/background.ts` |
-| Skills | `src/content/skills.ts` |
+| Skills and their icons | `src/content/skills.ts` |
+| Project demos | one file each in `src/components/demos`, all sharing `stage.tsx` |
 | Colours and type sizes | the tokens at the top of `src/app/globals.css` |
 
 ### Replace the resume
@@ -49,32 +50,32 @@ Overwrite `public/resume/Marla-Karthikeyan-Resume.pdf` and keep the file name. F
 
 ### Add a project
 
-- **Short entry:** add an object to `smallerBuilds` in `src/content/projects.ts`.
-- **Case study:** add an object to `caseStudies`. Its page, sitemap entry and metadata are created from the `slug`. Content is a list of blocks (`text`, `decisions`, `shots`, `table`, `list`, `figure`). Put screenshots in `src/assets` and import them at the top of the file.
+- **Home page section:** add an object to `projects` in `src/content/projects.ts`, then a demo in `src/components/demos` and its line in `src/components/sections/work.tsx`. Every section uses the same layout.
+- **Case study:** add an object to `caseStudies`. Its page, sitemap entry and metadata are created from the `slug`. Content is a list of blocks (`text`, `decisions`, `shots`, `table`, `list`, `figure`, `audit`, `video`, `steps`). Put screenshots in `src/assets` and import them at the top of the file.
 
-The home page features the first two case studies by name in `src/components/sections/work.tsx`. Edit that file to feature a third.
+Set `caseStudy: true` on a project to link it to the case study whose `slug` matches its `id`.
 
 ### Replace the photo
 
-Overwrite `src/assets/portrait.jpg` with a portrait of similar proportions and update its alt text in `src/components/sections/about.tsx`.
+Overwrite `src/assets/portrait.jpg` with a 4:5 portrait at least 700 pixels wide and update its alt text in `src/components/sections/hero.tsx`.
 
 ### Update the social image
 
-Edit `design/social-image.html`, then capture it at 1200 by 630 and save it as `public/opengraph-image.png`. In Chrome: open DevTools, switch on the device toolbar, set 1200 by 630 at a pixel ratio of 1, then run "Capture screenshot" from the command menu. The alt text is `socialImage` in `src/content/site.ts`.
+Edit `design/social-image.html`. It uses `design/social-demo.png`, a capture of the finished demo. Then capture it at 1200 by 630 and save it as `public/opengraph-image.png`. In Chrome: open DevTools, switch on the device toolbar, set 1200 by 630 at a pixel ratio of 1, then run "Capture screenshot" from the command menu. The alt text is `socialImage` in `src/content/site.ts`.
 
 ## Structure
 
 ```
 design/            Source of the social image
-public/            Social image and resume PDF
+public/            Social image, resume PDF and TabMates recording
 scripts/           GitHub Pages build
 src/app/           Pages, metadata, icons, sitemap, robots, contact API
 src/assets/        Photo and screenshots
 src/components/    Interface components
-  held-out/        The bead figure: server-drawn SVG, then canvas
+  demos/           Interactive project demos
   sections/        Home page sections
 src/content/       All editable text
-src/lib/           Figure geometry, bill splitting, form validation
+src/lib/           Bill splitting, form validation, image loader
 ```
 
 ## Contact form (optional)
@@ -154,7 +155,7 @@ Each push to `main` then updates the live site.
 1. In the Vercel project, open **Settings**, then **Domains**, and choose **Add Existing**.
 2. Enter the domain, then add the DNS records Vercel shows at your registrar.
 3. Wait for the domain to show as valid. Vercel issues the HTTPS certificate.
-4. Redeploy so that canonical links, the sitemap and social previews use the new address. Set `NEXT_PUBLIC_SITE_URL` first if you want to force a specific one.
+4. Set `NEXT_PUBLIC_SITE_URL` to the new address and redeploy, so that canonical links, the sitemap and social previews use it. Without it they point to the GitHub Pages address in `src/content/site.ts`.
 
 ## After deploying
 
@@ -165,5 +166,5 @@ Each push to `main` then updates the live site.
 
 ## Notes
 
-- Screenshots and demos use fictional data. No patient images appear anywhere.
+- Screenshots and demos use fictional data.
 - Product logos come from [Simple Icons](https://simpleicons.org) and belong to their owners. The typeface is [Mona Sans](https://github.com/github/mona-sans) under the SIL Open Font License.

@@ -1,26 +1,23 @@
 /** Identity, contact details and page copy. Edit this file first. */
 
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-
 /** Set by the GitHub Pages build when the site lives under /repository. Empty everywhere else. */
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const site = {
   name: "Marla Karthikeyan",
-  role: "Software engineer, applied AI",
-  /** Set NEXT_PUBLIC_SITE_URL once you have a final domain. */
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000"),
-  title: "Marla Karthikeyan, software engineer working in applied AI",
+  role: "Full-Stack Software Developer",
+  /** Canonical address. Set NEXT_PUBLIC_SITE_URL if the site moves. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kkn1234-1234.github.io",
+  title: "Marla Karthikeyan | Full-Stack Software Developer",
   description:
-    "Full-stack and applied AI engineer in India. Case studies in Java, Spring Boot, React and Python, plus research on how medical image models are evaluated. Open to roles from 2027.",
+    "Full-stack developer working in Java, Spring Boot and React. See ResQNet, a disaster response simulator that prevents double bookings, and TabMates, an expense app that splits bills exactly.",
 
   email: "2300031642cseird@gmail.com",
   linkedin: "https://www.linkedin.com/in/-marla-karthikeyan/",
   github: "https://github.com/kkn1234-1234",
   resume: `${basePath}/resume/Marla-Karthikeyan-Resume.pdf`,
-  location: "Andhra Pradesh, India",
+  skillIcons: `${basePath}/skill-icons`,
+  tabmatesVideo: `${basePath}/video/tabmates-walkthrough.mp4`,
 } as const;
 
 /** Served from public/. Pages with their own Open Graph data replace the inherited image, so they pass it again. */
@@ -28,35 +25,34 @@ export const socialImage = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Marla Karthikeyan, software engineer in applied AI. I build systems, then test whether the results hold up.",
+  alt: "Marla Karthikeyan, Full-Stack Software Developer, beside the ResQNet dispatch panel: one request is assigned, the other reads team unavailable.",
 };
 
 export const hero = {
-  statement: "I build full-stack and AI systems, then test whether their results hold up.",
-  intro:
-    "Final-year computer science student at KL University. Recent work: a disaster response simulator, a shared-expense ledger, and a study of why a perfect model score deserves suspicion.",
-  availability:
-    "Open to full-time roles from 2027 and to research positions. Happy to relocate or work remotely.",
+  stack: "Java · Spring Boot · React · TypeScript",
+  statement:
+    "I build web applications end to end, from secure APIs and databases to the screens people use. I test what I build, and I’m certified by Google Cloud, Microsoft and GitHub.",
+  availability: "Available for full-time software roles from 2027",
 } as const;
 
 export const about = {
   paragraphs: [
-    "I’m a final-year computer science student at KL University in Andhra Pradesh. Most of what I build runs on Java, Spring Boot and React. For machine learning and research I work in Python.",
-    "I’m drawn to problems where a small error matters: two coordinators sending the same rescue team, a bill split that loses a rupee, a model that scores well because it has already seen the patient. I look for the way it could fail, then design around that.",
-    "I’m looking for a team that ships software people depend on, or a lab that cares how models are evaluated. In the long run I want to build AI systems whose results can be checked by the people who rely on them.",
+    "I’m a final-year Computer Science and Engineering student at KL University in Andhra Pradesh. I expect to graduate with my B.Tech in 2027.",
+    "I like software that has to behave correctly when a connection drops, when two people act at once, or when amounts must add up exactly. ResQNet and TabMates each started from one of those problems.",
+    "I’m looking for a full-time role on a team that builds and maintains a real product, across the backend and the interface.",
   ],
 } as const;
 
 export const contact = {
-  heading: "Building something that has to be right? I’d like to help.",
-  body: "Email is the quickest way to reach me. I’m based in Andhra Pradesh, India (UTC+5:30).",
+  heading: "Let’s talk about software roles",
+  body: "I’m available for full-time software roles from 2027. I’m based in Andhra Pradesh, India, and I’m happy to relocate or work remotely.",
 } as const;
 
 export const navigation = [
-  { label: "Work", id: "work" },
-  { label: "Research", id: "research" },
   { label: "About", id: "about" },
-  { label: "Experience", id: "experience" },
+  { label: "Education", id: "education" },
   { label: "Skills", id: "skills" },
+  { label: "Projects", id: "work" },
+  { label: "Experience", id: "experience" },
   { label: "Contact", id: "contact" },
 ] as const;

@@ -1,97 +1,128 @@
-import {
-  siC,
-  siCplusplus,
-  siDocker,
-  siFastapi,
-  siFlask,
-  siGit,
-  siGooglecloud,
-  siJavascript,
-  siJenkins,
-  siK6,
-  siMongodb,
-  siMysql,
-  siNumpy,
-  siOpenjdk,
-  siPostgresql,
-  siPython,
-  siPytorch,
-  siReact,
-  siScikitlearn,
-  siSpringboot,
-  siTypescript,
-  siVitest,
-} from "simple-icons";
+import * as icons from "simple-icons";
 
-/** `icon` is an SVG path on a 24 by 24 grid. Leave it out when no mark exists. */
-export type Skill = { name: string; icon?: string };
-export type SkillGroup = { name: string; skills: Skill[]; evidence: string };
+/** `icon` comes from simple-icons. Leave it out when no mark exists. */
+export type Skill = { name: string; icon?: icons.SimpleIcon };
+export type SkillGroup = { name: string; skills: Skill[]; note?: string };
 
-export const skillGroups: SkillGroup[] = [
+const languages: Skill[] = [
+  { name: "Java", icon: icons.siOpenjdk },
+  { name: "Python", icon: icons.siPython },
+  { name: "JavaScript", icon: icons.siJavascript },
+  { name: "TypeScript", icon: icons.siTypescript },
+  { name: "SQL" },
+  { name: "C", icon: icons.siC },
+  { name: "C++", icon: icons.siCplusplus },
+  { name: "Kotlin", icon: icons.siKotlin },
+];
+
+const technical: SkillGroup[] = [
   {
     name: "Backend",
     skills: [
-      { name: "Java", icon: siOpenjdk.path },
-      { name: "Spring Boot", icon: siSpringboot.path },
-      { name: "FastAPI", icon: siFastapi.path },
-      { name: "Flask", icon: siFlask.path },
+      { name: "Spring Boot", icon: icons.siSpringboot },
+      { name: "Spring Security", icon: icons.siSpringsecurity },
+      { name: "Spring Data JPA" },
+      { name: "REST APIs" },
+      { name: "JWT", icon: icons.siJsonwebtokens },
+      { name: "WebSocket" },
+      { name: "Microservices" },
+      { name: "FastAPI", icon: icons.siFastapi },
+      { name: "Flask", icon: icons.siFlask },
     ],
-    evidence: "Row locking and role-based access in ResQNet, two JWT services in TabMates",
+    note: "ResQNet locks rows so two approvals can’t book one team. TabMates runs login and the ledger as separate services.",
   },
   {
     name: "Frontend",
     skills: [
-      { name: "React", icon: siReact.path },
-      { name: "TypeScript", icon: siTypescript.path },
-      { name: "JavaScript", icon: siJavascript.path },
+      { name: "React", icon: icons.siReact },
+      { name: "Next.js", icon: icons.siNextdotjs },
+      { name: "HTML", icon: icons.siHtml5 },
+      { name: "CSS", icon: icons.siCss },
+      { name: "Tailwind CSS", icon: icons.siTailwindcss },
+      { name: "Vite", icon: icons.siVite },
+      { name: "Responsive design" },
     ],
-    evidence: "Offline queue and live updates in ResQNet, an installable app in TabMates",
+    note: "ResQNet keeps reports while offline. TabMates installs on a phone. This site is built with Next.js.",
   },
   {
-    name: "Machine learning",
+    name: "Databases",
     skills: [
-      { name: "Python", icon: siPython.path },
-      { name: "PyTorch", icon: siPytorch.path },
-      { name: "scikit-learn", icon: siScikitlearn.path },
-      { name: "NumPy", icon: siNumpy.path },
+      { name: "PostgreSQL", icon: icons.siPostgresql },
+      { name: "MySQL", icon: icons.siMysql },
+      { name: "MongoDB", icon: icons.siMongodb },
+      { name: "PostGIS" },
+      { name: "Flyway", icon: icons.siFlyway },
     ],
-    evidence: "Transfer learning for facial paralysis, text classification in ResQNet",
+    note: "ResQNet has a 40-table PostGIS schema with migrations.",
   },
   {
-    name: "Data",
+    name: "Cloud and DevOps",
     skills: [
-      { name: "MySQL", icon: siMysql.path },
-      { name: "PostgreSQL", icon: siPostgresql.path },
-      { name: "MongoDB", icon: siMongodb.path },
+      { name: "Docker", icon: icons.siDocker },
+      { name: "GitHub Actions", icon: icons.siGithubactions },
+      { name: "Jenkins", icon: icons.siJenkins },
+      { name: "CI/CD" },
+      { name: "Google Cloud", icon: icons.siGooglecloud },
+      { name: "Microsoft Azure" },
+      { name: "Oracle Cloud" },
     ],
-    evidence: "A 40-table PostGIS schema in ResQNet, an integer ledger in TabMates",
+    note: "ResQNet runs six services in one Docker Compose stack. GitHub Actions deploys this site.",
   },
   {
     name: "Testing",
     skills: [
-      { name: "Playwright" },
       { name: "JUnit" },
-      { name: "Vitest", icon: siVitest.path },
-      { name: "k6", icon: siK6.path },
+      { name: "Playwright" },
+      { name: "Vitest", icon: icons.siVitest },
+      { name: "k6", icon: icons.siK6 },
     ],
-    evidence: "60 tests in ResQNet, nine end-to-end tests in TabMates",
+    note: "60 automated tests in ResQNet and nine end-to-end tests in TabMates.",
   },
   {
-    name: "Delivery",
+    name: "Tools",
     skills: [
-      { name: "Docker", icon: siDocker.path },
-      { name: "Jenkins", icon: siJenkins.path },
-      { name: "Git", icon: siGit.path },
-      { name: "Google Cloud", icon: siGooglecloud.path },
+      { name: "Git", icon: icons.siGit },
+      { name: "GitHub", icon: icons.siGithub },
+      { name: "Maven", icon: icons.siApachemaven },
+      { name: "VS Code" },
+      { name: "Firebase", icon: icons.siFirebase },
+      { name: "Android Studio", icon: icons.siAndroidstudio },
     ],
-    evidence: "Six-service Compose stack in ResQNet, Associate Cloud Engineer certificate",
   },
   {
-    name: "Also studied",
+    name: "AI services",
     skills: [
-      { name: "C", icon: siC.path },
-      { name: "C++", icon: siCplusplus.path },
+      { name: "Generative AI" },
+      { name: "Prompt design" },
+      { name: "Azure AI" },
+      { name: "Vertex AI" },
+      { name: "Machine learning basics" },
     ],
-    evidence: "Data structures and algorithms, operating systems, database systems",
+  },
+  {
+    name: "Computer science",
+    skills: [
+      { name: "Data structures and algorithms" },
+      { name: "Object-oriented programming" },
+      { name: "Database design" },
+      { name: "Operating systems" },
+      { name: "Computer networks" },
+      { name: "System design basics" },
+    ],
+  },
+  {
+    name: "Ways of working",
+    skills: [{ name: "Agile" }, { name: "Scrum" }, { name: "Software development life cycle" }, { name: "Debugging" }],
+  },
+  {
+    name: "Personal skills",
+    skills: [
+      { name: "Problem solving" },
+      { name: "Communication" },
+      { name: "Team collaboration" },
+      { name: "Adaptability" },
+    ],
   },
 ];
+
+export const skills = { languages, technical };

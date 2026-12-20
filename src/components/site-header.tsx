@@ -31,6 +31,23 @@ function useActiveSection(enabled: boolean) {
   return enabled ? active : null;
 }
 
+/** True while the hero, which has its own resume button, is still on screen. */
+function useHeroVisible(enabled: boolean) {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    if (!enabled || !hero) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
+      rootMargin: "-64px 0px 0px 0px",
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [enabled]);
+
+  return enabled && visible;
+}
+
 /**
  * Going back to a URL with a hash scrolls to that section instead of the place
  * the reader left. Dropping the hash as they follow a link out avoids the jump.
@@ -48,10 +65,21 @@ function useKeepReadingPosition() {
   }, []);
 }
 
+function ResumeLink({ shown }: { shown: boolean }) {
+  return (
+    <div className="resume-slot" data-open={shown || undefined}>
+      <a href={site.resume} target="_blank" rel="noopener" className="button button-quiet min-h-11! px-4! py-2!">
+        Resume
+      </a>
+    </div>
+  );
+}
+
 export function SiteHeader() {
   useKeepReadingPosition();
   const pathname = usePathname();
   const active = useActiveSection(pathname === "/");
+  const showResume = !useHeroVisible(pathname === "/");
   const menu = useRef<HTMLDialogElement>(null);
   const close = () => menu.current?.close();
 
@@ -60,15 +88,12 @@ export function SiteHeader() {
       data-tone="night"
       className="sticky top-0 z-20 border-b border-line [background:color-mix(in_srgb,#0a1022_92%,transparent)]! backdrop-blur-md"
     >
-      <a
-        href="#main"
-        className="button button-primary absolute top-2 left-4 z-10 -translate-y-20 focus:translate-y-0"
-      >
+      <a href="#main" className="button button-primary absolute top-2 left-4 z-10 -translate-y-20 focus:translate-y-0">
         Skip to content
       </a>
-      <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
+      <div className="shell flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex min-h-11 items-center gap-3 font-semibold">
-          <Monogram className="h-7 w-auto" />
+          <Monogram className="h-6 w-auto" />
           <span className="max-sm:sr-only">{site.name}</span>
         </Link>
 
@@ -83,15 +108,11 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <a href={site.resume} target="_blank" rel="noopener" className="button button-quiet min-h-11! py-2!">
-            Resume
-          </a>
+          <ResumeLink shown={showResume} />
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <a href={site.resume} target="_blank" rel="noopener" className="button button-quiet min-h-11! px-4! py-2!">
-            Resume
-          </a>
+          <ResumeLink shown={showResume} />
           <button
             type="button"
             aria-label="Open menu"
@@ -111,8 +132,8 @@ export function SiteHeader() {
         className="m-0 size-full max-h-none max-w-none backdrop:bg-transparent"
       >
         <div className="shell flex min-h-full flex-col pb-8">
-          <div className="flex h-[4.5rem] items-center justify-between">
-            <Monogram className="h-7 w-auto" />
+          <div className="flex h-16 items-center justify-between">
+            <Monogram className="h-6 w-auto" />
             <button
               type="button"
               aria-label="Close menu"
@@ -135,6 +156,9 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-muted">
+            <a className="link py-2" href={site.resume} target="_blank" rel="noopener">
+              Resume
+            </a>
             <a className="link py-2" href={`mailto:${site.email}`}>
               Email
             </a>

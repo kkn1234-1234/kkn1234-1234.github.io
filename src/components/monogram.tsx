@@ -1,18 +1,14 @@
-/**
- * Personal mark: an M drawn as one thread of five beads. The last bead is held
- * out of the thread in blue, the idea behind the hero figure.
- */
+/** KKN, drawn as one set of strokes. */
 export function Monogram({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 32" fill="none" className={className} aria-hidden="true">
-      <path d="M5 27 10.5 6 18 20 25.5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <g fill="currentColor">
-        <circle cx="5" cy="27" r="3.4" />
-        <circle cx="10.5" cy="6" r="3.4" />
-        <circle cx="18" cy="20" r="3.4" />
-        <circle cx="25.5" cy="6" r="3.4" />
-      </g>
-      <circle cx="33" cy="27" r="4" fill="#5b7dff" />
+    <svg viewBox="0 0 54 28" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M3 3V25M14.500 3 3.500 14 15 25M21 3V25M32.500 3 21.500 14 33 25M39 25V3L51 25V3"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

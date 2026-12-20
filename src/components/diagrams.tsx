@@ -55,13 +55,33 @@ const Marker = () => (
   </defs>
 );
 
-function Canvas({ width, height, label, children }: { width: number; height: number; label: string; children: React.ReactNode }) {
+function Canvas({
+  width,
+  height,
+  label,
+  children,
+}: {
+  width: number;
+  height: number;
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     // On narrow screens the diagram scrolls inside its own frame and stays legible.
     <>
       <p className="mb-4 text-sm text-muted md:hidden">Swipe sideways to see the whole diagram.</p>
-      <div className="overflow-x-auto" tabIndex={0} role="group" aria-label={`${label} Scrolls sideways on small screens.`}>
-        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="block w-full min-w-[46rem] font-sans">
+      <div
+        className="overflow-x-auto"
+        tabIndex={0}
+        role="group"
+        aria-label={`${label} Scrolls sideways on small screens.`}
+      >
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-label={label}
+          className="block w-full min-w-[46rem] font-sans"
+        >
           <Marker />
           {children}
         </svg>
@@ -91,7 +111,7 @@ export function ResqnetArchitecture() {
       <Box x={398} y={70} w={270} title="Spring Boot" note="Permissions, locking, history" strong />
       <Box x={808} y={70} w={230} title="PostgreSQL" note="PostGIS, 40 tables" />
       <Box x={2} y={246} w={250} title="Report queue" note="IndexedDB in the browser" />
-      <Box x={398} y={246} w={270} title="FastAPI" note="Text classifier, ridge forecast" />
+      <Box x={398} y={246} w={270} title="FastAPI" note="Classifier and forecast" />
       <text x={398} y={46} fill="var(--accent)" fontSize="14.5">
         Every decision happens here
       </text>
@@ -115,107 +135,5 @@ export function TabmatesArchitecture() {
       <Box x={398} y={184} w={270} title="Ledger service" note="Verifies it, owns the money" strong />
       <Box x={808} y={105} w={230} title="MySQL" note="Amounts as integers" />
     </Canvas>
-  );
-}
-
-export function StudyPipeline() {
-  return (
-    <Canvas
-      width={1040}
-      height={250}
-      label="Study method: crops of the eye, eyebrow and mouth are split 80 to 20 by image. ResNet50 and EfficientNet-B0 are trained on each region with three random seeds and predict one of four severity grades."
-    >
-      <Arrow d="M182 125H232" />
-      <Arrow d="M488 125H540" />
-      <Arrow d="M794 125H846" />
-      {["Eye", "Eyebrow", "Mouth"].map((region, i) => (
-        <Box key={region} x={2} y={22 + i * 74} w={176} h={58} title={region} />
-      ))}
-      <rect x={240} y={78} width={248} height={94} rx="3" fill="var(--ground)" stroke="#b96f0c" strokeWidth="1.75" />
-      <text x={256} y={110} fill="var(--ink)" fontSize="17" fontWeight="600">
-        80/20 split by image
-      </text>
-      <text x={256} y={132} fill="var(--muted)" fontSize="14.5">
-        The weak point: frames of
-      </text>
-      <text x={256} y={152} fill="var(--muted)" fontSize="14.5">
-        one person land on both sides
-      </text>
-      <Box x={548} y={46} w={246} title="ResNet50" note="Pretrained, 5 epochs" />
-      <Box x={548} y={134} w={246} title="EfficientNet-B0" note="Pretrained, 5 epochs" />
-      <Box x={854} y={78} w={184} h={94} title="Four grades" note="Mild to severe" />
-    </Canvas>
-  );
-}
-
-/** One day cut off at noon: what the dashboard knows and what is still to come. */
-export function UnfinishedDay() {
-  const hours = [4, 3, 3, 2, 2, 3, 4, 6, 8, 8, 9, 9, 10, 10, 10, 11, 12, 13, 13, 12, 11, 9, 7, 5];
-  return (
-    <svg
-      viewBox="0 0 480 170"
-      className="w-full"
-      role="img"
-      aria-label="Illustration of one day in hourly bars. The bars before noon are solid. The afternoon bars are outlines because they have not happened yet."
-    >
-      {hours.map((value, hour) => (
-        <rect
-          key={hour}
-          x={2 + hour * 20}
-          y={132 - value * 9}
-          width="14"
-          height={value * 9}
-          rx="1.5"
-          fill={hour < 12 ? "var(--ink)" : "none"}
-          stroke={hour < 12 ? "none" : "var(--muted)"}
-          strokeDasharray="3 3"
-        />
-      ))}
-      <path d="M239 4V144" stroke="var(--accent)" strokeWidth="2" />
-      <text x="230" y="17" textAnchor="end" fontSize="14" fill="var(--ink)">
-        Counted by noon
-      </text>
-      <text x="2" y="164" fontSize="14" fill="var(--muted)">
-        Midnight
-      </text>
-      <text x="239" y="164" textAnchor="middle" fontSize="14" fill="var(--muted)">
-        Noon
-      </text>
-      <text x="476" y="164" textAnchor="end" fontSize="14" fill="var(--muted)">
-        Illustration
-      </text>
-    </svg>
-  );
-}
-
-/** Two valves with a chamber between them. Simplified from the published idea. */
-export function GuardChamber() {
-  const valve = (x: number) => (
-    <path d={`M${x - 15} 56 ${x + 15} 92V56L${x - 15} 92Z`} fill="var(--ground)" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round" />
-  );
-  return (
-    <svg
-      viewBox="0 0 480 170"
-      className="w-full"
-      role="img"
-      aria-label="Simplified drawing of a pipe with two closed valves. The space between them is a guard chamber, and a leak is shown further downstream."
-    >
-      <path d="M2 60H478M2 88H478" stroke="var(--ink)" strokeWidth="2" />
-      <rect x="139" y="61" width="112" height="26" fill="var(--accent)" opacity="0.28" />
-      {valve(134)}
-      {valve(256)}
-      <path d="M134 56V38M122 38H146M256 56V38M244 38H268" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" />
-      <path d="M195 98V116" stroke="var(--muted)" />
-      <text x="195" y="134" textAnchor="middle" fontSize="14" fill="var(--ink)">
-        Guard chamber
-      </text>
-      <path d="M390 92v6M382 94l-3 6M398 94l3 6" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
-      <text x="390" y="134" textAnchor="middle" fontSize="14" fill="var(--ink)">
-        Pipe leak
-      </text>
-      <text x="2" y="134" fontSize="14" fill="var(--muted)">
-        Supply
-      </text>
-    </svg>
   );
 }

@@ -1,12 +1,13 @@
 /** Education, training and credentials, checked against the certificates. */
 
-export const education = [
-  {
-    place: "KL University (Koneru Lakshmaiah Education Foundation)",
-    award: "B.Tech, Computer Science and Engineering",
-    period: "2023 to 2027",
-    result: "CGPA 9.63",
-  },
+export const degree = {
+  place: "KL University (Koneru Lakshmaiah Education Foundation)",
+  award: "B.Tech, Computer Science and Engineering",
+  period: "2023 to 2027 (expected)",
+  result: "CGPA 9.63",
+};
+
+export const earlierEducation = [
   {
     place: "Narayana Junior College, Vijayawada",
     award: "Intermediate (Class 12)",
@@ -21,20 +22,26 @@ export const education = [
   },
 ];
 
-export const training = [
+export type Programme = { period: string; title: string; org: string; detail: string };
+
+/** The two programmes closest to software development. */
+export const training: Programme[] = [
   {
     period: "Jul to Oct 2026",
-    title: "Java full-stack course",
+    title: "Java full-stack training",
     org: "Wipro TalentNext",
-    detail: "Completed the TalentNext Java Full Stack programme.",
+    detail: "Completed the TalentNext Java Full Stack training programme.",
   },
   {
-    period: "Jul to Sep 2025",
+    period: "Oct to Dec 2025",
     title: "Android developer virtual internship",
     org: "AICTE and EduSkills, supported by Google for Developers",
     detail:
       "Built Android screens in Kotlin to Material Design guidelines, with Firebase sign-in and a real-time database.",
   },
+];
+
+export const otherProgrammes: Programme[] = [
   {
     period: "Apr to Jun 2025",
     title: "Generative AI virtual internship",
@@ -45,7 +52,7 @@ export const training = [
     period: "Jul to Sep 2024",
     title: "AI and machine learning virtual internship",
     org: "AICTE and EduSkills, supported by Google for Developers",
-    detail: "A ten-week introduction to applied machine learning.",
+    detail: "A ten-week introductory programme.",
   },
   {
     period: "May to Jul 2024",
@@ -55,11 +62,18 @@ export const training = [
   },
 ];
 
-export type Credential = { name: string; issuer: string; date: string; url?: string };
+export type Credential = { name: string; issuer: string; date: string; url: string };
 
+/** Associate and professional level exams. Every one links to the issuer's own record. */
 export const credentials: Credential[] = [
   {
-    name: "Associate Cloud Engineer",
+    name: "GitHub Foundations",
+    issuer: "GitHub",
+    date: "Sep 2026",
+    url: "https://learn.microsoft.com/api/credentials/share/en-in/MarlaKarthikeyan-5842/8EFF5BFE5B8FE7C3?sharingId=1D3722A6BD188134",
+  },
+  {
+    name: "Google Cloud Associate Cloud Engineer",
     issuer: "Google Cloud",
     date: "Jun 2025",
     url: "https://www.credly.com/badges/5991c1ee-dea7-46c6-aba6-be7976751f25/public_url",
@@ -89,37 +103,26 @@ export const credentials: Credential[] = [
     url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=16D51F754ADDDCAAF6661636FB3417A9A3E1EA5F4E33DA94682F4B05CF30F10A",
   },
   {
-    name: "GitHub Foundations",
-    issuer: "GitHub",
-    date: "Sep 2026",
-    url: "https://learn.microsoft.com/api/credentials/share/en-in/MarlaKarthikeyan-5842/8EFF5BFE5B8FE7C3?sharingId=1D3722A6BD188134",
-  },
-];
-
-export const moreCredentials: Credential[] = [
-  {
-    name: "Implementation Specialist, Data Foundations",
-    issuer: "ServiceNow",
-    date: "Aug 2026",
-    url: "https://www.credly.com/badges/b05fd6db-3034-451b-8b85-3439ea08f255/public_url",
-  },
-  { name: "Advanced Automation", issuer: "Automation Anywhere", date: "Jun 2026" },
-  {
-    name: "Essentials Automation",
-    issuer: "Automation Anywhere",
-    date: "Nov 2025",
-    url: "https://certificates.automationanywhere.com/a76526b0-4410-4c31-934f-41471a9e9dd0",
-  },
-  {
     name: "Multicloud Network Associate",
     issuer: "Aviatrix",
     date: "Sep 2025",
     url: "https://www.credly.com/badges/6db27a17-2e22-4b54-a152-17f5367017f6/public_url",
   },
+];
+
+/** LinkedIn Learning paths titled "Professional Certificate", all completed in December 2026. */
+export const learningPaths: { partner: string; names: string[] }[] = [
+  { partner: "GitHub", names: ["Career Essentials in GitHub", "Career Essentials in GitHub Copilot"] },
   {
-    name: "Scrum Fundamentals",
-    issuer: "SCRUMstudy",
-    date: "May 2025",
-    url: "https://www.scrumstudy.com/certification/verify?type=SFC&number=1078778",
+    partner: "Microsoft",
+    names: ["Azure Essentials", "Azure AI Essentials", "Security Essentials", "Microsoft 365 Copilot Essentials"],
   },
+  { partner: "JetBrains", names: ["Java Foundations", "Kotlin"] },
+  { partner: "Mozilla", names: ["JavaScript Foundations"] },
+  { partner: "Docker", names: ["Docker Foundations"] },
+  { partner: "Kong", names: ["Microservices Foundations"] },
+  { partner: "PagerDuty", names: ["DevOps"] },
+  { partner: "Canonical", names: ["Ubuntu Linux"] },
+  { partner: "Atlassian", names: ["Agile Project Management"] },
+  { partner: "Anaconda", names: ["Python for Data Science", "Machine Learning with Python"] },
 ];

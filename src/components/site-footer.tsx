@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="border-t border-line">
       <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-6 py-10 text-[0.9375rem] text-muted">
         <p className="flex items-center gap-3 text-ink">
-          <Monogram className="h-6 w-auto" />
+          <Monogram className="h-5 w-auto" />
           {site.name}
         </p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
