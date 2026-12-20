@@ -1,0 +1,435 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Components use the semantic names (ground, ink, muted, line,
+  accent). Adding data-tone="paper" to a section swaps every one of them.
+*/
+:root {
+  --ground: #0a1022;
+  --raised: #111a33;
+  --ink: #f3eee3;
+  --muted: #abb1c5;
+  --faint: #8a91a8;
+  --line: rgb(243 238 227 / 0.13);
+  --line-strong: rgb(243 238 227 / 0.28);
+  --accent: #8ea4ff;
+  --action: #3f5cf5;
+  --action-hover: #5570ff;
+  --on-action: #ffffff;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 160ms;
+}
+
+[data-tone="paper"] {
+  --ground: #efeae0;
+  --raised: #e6e0d3;
+  --ink: #10172c;
+  --muted: #495066;
+  --faint: #5d6479;
+  --line: rgb(16 23 44 / 0.15);
+  --line-strong: rgb(16 23 44 / 0.34);
+  --accent: #2a44d4;
+  --action: #2a44d4;
+  --action-hover: #1d33ac;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+[data-tone="night"] {
+  --ground: #0a1022;
+  --ink: #f3eee3;
+  --muted: #abb1c5;
+  --faint: #8a91a8;
+  --line: rgb(243 238 227 / 0.13);
+  --line-strong: rgb(243 238 227 / 0.28);
+  --accent: #8ea4ff;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+[data-tone="signal"] {
+  --ground: #2f4ae0;
+  --ink: #f8f4ea;
+  --muted: #dde2ff;
+  --line: rgb(255 255 255 / 0.22);
+  --line-strong: rgb(255 255 255 / 0.5);
+  --accent: #ffffff;
+  --action: #f3eee3;
+  --action-hover: #ffffff;
+  --on-action: #10172c;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-ground: var(--ground);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+
+  --font-sans: var(--font-mona), system-ui, sans-serif;
+  --font-display: var(--font-mona), system-ui, sans-serif;
+
+  --radius-*: initial;
+  --radius-sm: 3px;
+  --radius-full: 999px;
+
+  --breakpoint-3xl: 112rem;
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--ink);
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--action);
+    color: var(--on-action);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  /* Display text uses the width axis of Mona Sans, not a second typeface. */
+  .font-display {
+    font-stretch: 116%;
+  }
+
+  .name {
+    font-stretch: 125%;
+    font-weight: 620;
+    /* Sized so the name fills the column: two lines on phones, one above. */
+    font-size: min(14.3vw, 6rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+  }
+  @media (min-width: 40rem) {
+    .name {
+      font-size: min(10vw, 9.65rem);
+    }
+  }
+
+  .title-xl {
+    text-wrap: balance;
+    font-stretch: 116%;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 4.6vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.026em;
+  }
+
+  .title-lg {
+    text-wrap: balance;
+    font-stretch: 112%;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 3vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .title-md {
+    font-stretch: 108%;
+    font-weight: 600;
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.011em;
+  }
+
+  .lead {
+    font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+    line-height: 1.55;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-weight: 550;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--fast),
+      border-color var(--fast),
+      color var(--fast),
+      transform var(--fast) var(--ease-out);
+  }
+  @media (max-width: 25rem) {
+    .button {
+      padding-inline: 1.1rem;
+    }
+  }
+  .button:active {
+    transform: scale(0.98);
+  }
+  .button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .button-primary {
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .button-primary:hover {
+    background: var(--action-hover);
+  }
+  .button-quiet {
+    border-color: var(--line-strong);
+  }
+  .button-quiet:hover {
+    border-color: var(--ink);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color var(--fast);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .segment {
+    display: flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      background-color var(--fast),
+      color var(--fast);
+  }
+  .segment:hover {
+    color: var(--ink);
+  }
+  .segment:has(:checked) {
+    background: var(--ink);
+    color: var(--ground);
+  }
+  .segment:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .key-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .key-item::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--key);
+  }
+  .key-ring::before {
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid var(--key);
+    background: #5b7dff;
+  }
+
+  .tick {
+    appearance: none;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 4px;
+    background: center / 0.8rem no-repeat;
+    cursor: pointer;
+    transition: background-color var(--fast);
+  }
+  .tick:hover {
+    border-color: var(--ink);
+  }
+  .tick:checked {
+    border-color: var(--action);
+    background-color: var(--action);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2L13 5'/%3E%3C/svg%3E");
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--ink);
+    transition: border-color var(--fast);
+  }
+  .field:hover {
+    border-color: var(--muted);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--ink);
+    border-width: 2px;
+  }
+
+  .nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--muted);
+    transition: color var(--fast);
+  }
+  .nav-link:hover,
+  .nav-link[aria-current] {
+    color: var(--ink);
+  }
+  /* The active section wears the blue bead from the hero figure. */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0.3rem;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: #5b7dff;
+    transform: translateX(-50%) scale(0);
+    transition: transform 260ms var(--ease-out);
+  }
+  .nav-link[aria-current]::after {
+    transform: translateX(-50%) scale(1);
+  }
+
+  .shot {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--raised);
+  }
+  .shot img {
+    transition: transform 700ms var(--ease-out);
+  }
+  a:hover .shot img {
+    transform: scale(1.012);
+  }
+
+  /*
+    Scroll reveal in CSS alone. Content is fully visible by default, so nothing
+    is hidden from readers, crawlers or browsers without scroll timelines.
+  */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rise {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(2.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  /* Timeline entries are beads on a thread, newest first. */
+  .thread-item {
+    position: relative;
+    padding: 0 0 2.25rem 2rem;
+  }
+  .thread-item::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: -0.6rem;
+    left: 4px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .thread-item:last-child {
+    padding-bottom: 0;
+  }
+  .thread-item:last-child::before {
+    display: none;
+  }
+  .thread-item::after {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #b2b8ce;
+  }
+  .thread-item:first-child::after {
+    background: #5b7dff;
+  }
+}
