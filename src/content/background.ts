@@ -24,13 +24,20 @@ export const earlierEducation = [
 
 export type Programme = { period: string; title: string; org: string; detail: string };
 
-/** The two programmes closest to software development. */
+/** The programmes closest to software development, newest first. */
 export const training: Programme[] = [
   {
     period: "Jul to Oct 2026",
     title: "Java full-stack training",
     org: "Wipro TalentNext",
     detail: "Completed the TalentNext Java Full Stack training programme.",
+  },
+  {
+    period: "Feb to Jul 2026",
+    title: "PwC Launchpad Program (pre-internship training)",
+    org: "PwC Acceleration Center India",
+    detail:
+      "Completed the Cloud Engineering learning path and cleared all five micro-certification assessments. Hands-on AWS labs with EC2, S3, VPC, RDS and CloudWatch.",
   },
   {
     period: "Jul to Sep 2025",
@@ -46,7 +53,7 @@ export const otherProgrammes: Programme[] = [
     period: "Apr to Jun 2025",
     title: "Generative AI virtual internship",
     org: "AICTE and EduSkills, curriculum by Google Cloud",
-    detail: "Worked through prompt design and generative models on Vertex AI.",
+    detail: "Ten weeks on prompt design and generative models on Vertex AI, completed with an O (Outstanding) grade.",
   },
   {
     period: "Jul to Sep 2024",
@@ -73,6 +80,12 @@ export const credentials: Credential[] = [
     url: "https://learn.microsoft.com/api/credentials/share/en-in/MarlaKarthikeyan-5842/8EFF5BFE5B8FE7C3?sharingId=1D3722A6BD188134",
   },
   {
+    name: "Certified Implementation Specialist, Data Foundations (CMDB and CSDM)",
+    issuer: "ServiceNow",
+    date: "Aug 2026",
+    url: "https://www.credly.com/badges/b05fd6db-3034-451b-8b85-3439ea08f255/public_url",
+  },
+  {
     name: "Google Cloud Associate Cloud Engineer",
     issuer: "Google Cloud",
     date: "Jun 2025",
@@ -83,6 +96,12 @@ export const credentials: Credential[] = [
     issuer: "Microsoft",
     date: "Jun 2026",
     url: "https://learn.microsoft.com/api/credentials/share/en-in/MarlaKarthikeyan-5842/F34C9BE35660CC4F?sharingId",
+  },
+  {
+    name: "Advanced Automation Certification",
+    issuer: "Automation Anywhere",
+    date: "Jun 2026",
+    url: "https://certificates.automationanywhere.com/c0a75555-6b16-4900-a9b6-ef42613b668e",
   },
   {
     name: "Generative AI Professional",
@@ -115,14 +134,22 @@ export const learningPaths: { partner: string; names: string[] }[] = [
   { partner: "GitHub", names: ["Career Essentials in GitHub", "Career Essentials in GitHub Copilot"] },
   {
     partner: "Microsoft",
-    names: ["Azure Essentials", "Azure AI Essentials", "Security Essentials", "Microsoft 365 Copilot Essentials"],
+    names: [
+      "Career Essentials in Software Development",
+      "Azure Essentials",
+      "Azure AI Essentials",
+      "Security Essentials",
+      "Microsoft 365 Copilot Essentials",
+    ],
   },
   { partner: "JetBrains", names: ["Java Foundations", "Kotlin"] },
   { partner: "Mozilla", names: ["JavaScript Foundations"] },
+  { partner: "C++ Institute", names: ["C++ Programming"] },
   { partner: "Docker", names: ["Docker Foundations"] },
   { partner: "Kong", names: ["Microservices Foundations"] },
   { partner: "PagerDuty", names: ["DevOps"] },
   { partner: "Canonical", names: ["Ubuntu Linux"] },
   { partner: "Atlassian", names: ["Agile Project Management"] },
+  { partner: "TestMu AI", names: ["Software Testing"] },
   { partner: "Anaconda", names: ["Python for Data Science", "Machine Learning with Python"] },
 ];

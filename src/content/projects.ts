@@ -380,7 +380,7 @@ export const projects: Project[] = [
   },
   {
     id: "job-portal",
-    name: "Job Portal",
+    name: "JobConnect",
     headline: "Both sides can follow every application",
     summary:
       "Employers post jobs and review applicants from their own dashboard. Applicants search, apply once per job and see each decision as it is made.",

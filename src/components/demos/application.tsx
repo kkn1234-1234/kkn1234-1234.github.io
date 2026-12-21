@@ -18,13 +18,13 @@ export function ApplicationDemo() {
   return (
     <DemoStage
       question="What does the applicant see?"
-      title="Job Portal"
+      title="JobConnect"
       label="Fictional data"
       picture={
         <Screen
           wide={wide}
           phone={phone}
-          alt="Job Portal employer view of a Backend Developer listing, with counts of total, shortlisted, accepted and rejected applicants"
+          alt="JobConnect employer view of a Backend Developer listing, with counts of total, shortlisted, accepted and rejected applicants"
         />
       }
       panel={
