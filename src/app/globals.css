@@ -313,32 +313,6 @@
 }
 
 @layer components {
-  .more > summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 3rem;
-    font-weight: 550;
-    cursor: pointer;
-    list-style: none;
-  }
-  .more > summary::-webkit-details-marker {
-    display: none;
-  }
-  .more > summary::after {
-    content: "";
-    width: 0.55rem;
-    height: 0.55rem;
-    margin-right: 0.25rem;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    transform: translateY(-2px) rotate(45deg);
-    transition: transform 200ms var(--ease-out);
-  }
-  .more[open] > summary::after {
-    transform: translateY(2px) rotate(225deg);
-  }
-
   /* Opens beside the nav once the hero, and its resume button, has gone. */
   .resume-slot {
     visibility: hidden;

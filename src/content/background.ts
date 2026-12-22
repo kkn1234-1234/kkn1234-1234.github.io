@@ -24,47 +24,26 @@ export const earlierEducation = [
 
 export type Programme = { period: string; title: string; org: string; detail: string };
 
-/** The programmes closest to software development, newest first. */
+/** Training and internships, newest first. */
 export const training: Programme[] = [
   {
     period: "Jul to Oct 2026",
-    title: "Java full-stack training",
-    org: "Wipro TalentNext",
-    detail: "Completed the TalentNext Java Full Stack training programme.",
+    title: "TalentNext Java Full Stack training programme",
+    org: "Wipro",
+    detail:
+      "Completed the programme and earned its certification. It covered core Java, collections, JDBC, SQL, JUnit, Servlets, JSP, HTML, CSS and JavaScript.",
   },
   {
     period: "Feb to Jul 2026",
     title: "PwC Launchpad Program (pre-internship training)",
     org: "PwC Acceleration Center India",
     detail:
-      "Completed the Cloud Engineering learning path and cleared all five micro-certification assessments. Hands-on AWS labs with EC2, S3, VPC, RDS and CloudWatch.",
-  },
-  {
-    period: "Jul to Sep 2025",
-    title: "Android developer virtual internship",
-    org: "AICTE and EduSkills, supported by Google for Developers",
-    detail:
-      "Built Android screens in Kotlin to Material Design guidelines, with Firebase sign-in and a real-time database.",
-  },
-];
-
-export const otherProgrammes: Programme[] = [
-  {
-    period: "Apr to Jun 2025",
-    title: "Generative AI virtual internship",
-    org: "AICTE and EduSkills, curriculum by Google Cloud",
-    detail: "Ten weeks on prompt design and generative models on Vertex AI, completed with an O (Outstanding) grade.",
-  },
-  {
-    period: "Jul to Sep 2024",
-    title: "AI and machine learning virtual internship",
-    org: "AICTE and EduSkills, supported by Google for Developers",
-    detail: "A ten-week introductory programme.",
+      "Completed the Cloud Engineering learning path and cleared all five micro-certification assessments, including prompt engineering and AI agents. Hands-on AWS labs with EC2, S3, VPC, RDS and CloudWatch.",
   },
   {
     period: "May to Jul 2024",
     title: "Networking virtual internship",
-    org: "Cisco Networking Academy and AICTE",
+    org: "Cisco Networking Academy",
     detail: "Covered IP addressing, routing, switching and troubleshooting, with Packet Tracer labs.",
   },
 ];

@@ -1,4 +1,4 @@
-import { credentials, learningPaths, otherProgrammes, training, type Programme } from "@/content/background";
+import { credentials, learningPaths, training, type Programme } from "@/content/background";
 import { Split } from "./split";
 
 export function Experience() {
@@ -10,14 +10,8 @@ export function Experience() {
       className="py-[clamp(4rem,7vw,6.5rem)]"
     >
       <div className="shell grid gap-y-[clamp(3rem,5vw,4.5rem)]">
-        <Split id="experience-title" title="Experience" intro="Virtual internships and software training.">
+        <Split id="experience-title" title="Experience" intro="Software training and a virtual internship.">
           <ProgrammeList items={training} />
-          <details className="more border-y border-line">
-            <summary>Other virtual internships</summary>
-            <div className="pb-2">
-              <ProgrammeList items={otherProgrammes} />
-            </div>
-          </details>
         </Split>
 
         <div id="certifications" className="border-t border-line-strong pt-[clamp(3rem,5vw,4.5rem)]">

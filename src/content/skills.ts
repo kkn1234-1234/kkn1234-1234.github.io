@@ -85,8 +85,6 @@ const technical: SkillGroup[] = [
       { name: "GitHub", icon: icons.siGithub },
       { name: "Maven", icon: icons.siApachemaven },
       { name: "VS Code" },
-      { name: "Firebase", icon: icons.siFirebase },
-      { name: "Android Studio", icon: icons.siAndroidstudio },
     ],
   },
   {
@@ -95,7 +93,6 @@ const technical: SkillGroup[] = [
       { name: "Generative AI" },
       { name: "Prompt design" },
       { name: "Azure AI" },
-      { name: "Vertex AI" },
       { name: "Machine learning basics" },
     ],
   },
