@@ -58,7 +58,6 @@ const technical: SkillGroup[] = [
       { name: "CI/CD" },
       { name: "Google Cloud", icon: icons.siGooglecloud },
       { name: "Microsoft Azure" },
-      { name: "Oracle Cloud" },
     ],
     note: "ResQNet runs six services in one Docker Compose stack. GitHub Actions deploys this site.",
   },
