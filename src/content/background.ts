@@ -5,7 +5,7 @@ import * as icons from "simple-icons";
 export const degree = {
   place: "KL University (Koneru Lakshmaiah Education Foundation)",
   award: "B.Tech, Computer Science and Engineering",
-  period: "2023 to 2027 (expected)",
+  period: "2023 to 2027",
   result: "CGPA 9.63",
 };
 

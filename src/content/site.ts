@@ -32,12 +32,12 @@ export const hero = {
   stack: "Java · Spring Boot · React",
   statement:
     "I build web applications end to end, from secure APIs and databases to the screens people use. I test what I build, and I’m certified by Google Cloud, Microsoft and GitHub.",
-  availability: "Available for full-time software roles from 2027",
+  availability: "2027 graduate, open to full-time software roles",
 } as const;
 
 export const about = {
   paragraphs: [
-    "I’m a final-year Computer Science and Engineering student at KL University in Andhra Pradesh. I expect to graduate with my B.Tech in 2027.",
+    "I’m graduating in 2027 with a B.Tech in Computer Science and Engineering from KL University, Andhra Pradesh.",
     "I like software that has to behave correctly when a connection drops, when two people act at once, or when amounts must add up exactly. ResQNet and TabMates each started from one of those problems.",
     "I’m looking for a full-time role on a team that builds and maintains a real product, across the backend and the interface.",
   ],
@@ -49,7 +49,7 @@ export const contact = {
   /** The icons are chosen in src/components/sections/contact.tsx. */
   facts: [
     { icon: "role", label: "Preferred role", value: "Full-stack or backend developer" },
-    { icon: "start", label: "Available from", value: "2027, after graduation" },
+    { icon: "start", label: "Availability", value: "Full-time from 2027" },
     { icon: "location", label: "Location", value: "Andhra Pradesh, India" },
     { icon: "arrangement", label: "Open to", value: "Relocation and remote work" },
   ],
