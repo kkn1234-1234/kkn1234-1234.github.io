@@ -50,7 +50,7 @@ export const training: Programme[] = [
 
 export type Credential = { name: string; issuer: string; date: string; url: string };
 
-/** Associate and professional level exams. Every one links to the issuer's own record. */
+/** Associate and professional level exams, newest first. Every one links to the issuer's own record. */
 export const credentials: Credential[] = [
   {
     name: "GitHub Foundations",
@@ -59,16 +59,16 @@ export const credentials: Credential[] = [
     url: "https://learn.microsoft.com/api/credentials/share/en-in/MarlaKarthikeyan-5842/8EFF5BFE5B8FE7C3?sharingId=1D3722A6BD188134",
   },
   {
-    name: "Google Cloud Associate Cloud Engineer",
-    issuer: "Google Cloud",
-    date: "Jun 2025",
-    url: "https://www.credly.com/badges/5991c1ee-dea7-46c6-aba6-be7976751f25/public_url",
-  },
-  {
     name: "Azure AI Engineer Associate",
     issuer: "Microsoft",
     date: "Jun 2026",
     url: "https://learn.microsoft.com/api/credentials/share/en-in/MarlaKarthikeyan-5842/F34C9BE35660CC4F?sharingId",
+  },
+  {
+    name: "Data Science Professional",
+    issuer: "Oracle Cloud Infrastructure",
+    date: "Oct 2025",
+    url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=65FD64E4423B7D5B2413B05CA044333DD663DFE66EB8A5FEF1D19405FCA26D80",
   },
   {
     name: "Generative AI Professional",
@@ -77,10 +77,10 @@ export const credentials: Credential[] = [
     url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=95C59F062190FF130A34092F05492F594F82701CAF41E80D30A7A648D3BDFC4C",
   },
   {
-    name: "Data Science Professional",
-    issuer: "Oracle Cloud Infrastructure",
-    date: "Oct 2025",
-    url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=65FD64E4423B7D5B2413B05CA044333DD663DFE66EB8A5FEF1D19405FCA26D80",
+    name: "Google Cloud Associate Cloud Engineer",
+    issuer: "Google Cloud",
+    date: "Jun 2025",
+    url: "https://www.credly.com/badges/5991c1ee-dea7-46c6-aba6-be7976751f25/public_url",
   },
 ];
 
