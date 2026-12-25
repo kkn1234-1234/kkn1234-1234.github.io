@@ -44,14 +44,14 @@ export const about = {
 } as const;
 
 export const contact = {
-  heading: "Let’s talk about software roles",
-  body: "I’m looking to join a team that values reliable, well-tested software. If you are hiring, I would welcome the opportunity to discuss the role and how I can contribute.",
+  heading: "Contact",
+  body: "I welcome enquiries about full-time software development roles. To discuss a position or arrange an interview, please contact me by email or on LinkedIn.",
+  /** The icons are chosen in src/components/sections/contact.tsx. */
   facts: [
-    { label: "Position", value: "Full-time software developer" },
-    { label: "Focus", value: "Full-stack and backend development" },
-    { label: "Availability", value: "From 2027, after graduation" },
-    { label: "Location", value: "Andhra Pradesh, India" },
-    { label: "Work arrangement", value: "Open to relocation or remote work" },
+    { icon: "role", label: "Preferred role", value: "Full-stack or backend developer" },
+    { icon: "start", label: "Available from", value: "2027, after graduation" },
+    { icon: "location", label: "Location", value: "Andhra Pradesh, India" },
+    { icon: "arrangement", label: "Open to", value: "Relocation and remote work" },
   ],
 } as const;
 
