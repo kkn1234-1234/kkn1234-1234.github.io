@@ -59,12 +59,6 @@ export const credentials: Credential[] = [
     url: "https://learn.microsoft.com/api/credentials/share/en-in/MarlaKarthikeyan-5842/8EFF5BFE5B8FE7C3?sharingId=1D3722A6BD188134",
   },
   {
-    name: "Certified Implementation Specialist, Data Foundations (CMDB and CSDM)",
-    issuer: "ServiceNow",
-    date: "Aug 2026",
-    url: "https://www.credly.com/badges/b05fd6db-3034-451b-8b85-3439ea08f255/public_url",
-  },
-  {
     name: "Google Cloud Associate Cloud Engineer",
     issuer: "Google Cloud",
     date: "Jun 2025",
@@ -77,12 +71,6 @@ export const credentials: Credential[] = [
     url: "https://learn.microsoft.com/api/credentials/share/en-in/MarlaKarthikeyan-5842/F34C9BE35660CC4F?sharingId",
   },
   {
-    name: "Advanced Automation Certification",
-    issuer: "Automation Anywhere",
-    date: "Jun 2026",
-    url: "https://certificates.automationanywhere.com/c0a75555-6b16-4900-a9b6-ef42613b668e",
-  },
-  {
     name: "Generative AI Professional",
     issuer: "Oracle Cloud Infrastructure",
     date: "Oct 2025",
@@ -93,18 +81,6 @@ export const credentials: Credential[] = [
     issuer: "Oracle Cloud Infrastructure",
     date: "Oct 2025",
     url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=65FD64E4423B7D5B2413B05CA044333DD663DFE66EB8A5FEF1D19405FCA26D80",
-  },
-  {
-    name: "AI Vector Search Professional",
-    issuer: "Oracle",
-    date: "Oct 2025",
-    url: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=16D51F754ADDDCAAF6661636FB3417A9A3E1EA5F4E33DA94682F4B05CF30F10A",
-  },
-  {
-    name: "Multicloud Network Associate",
-    issuer: "Aviatrix",
-    date: "Sep 2025",
-    url: "https://www.credly.com/badges/6db27a17-2e22-4b54-a152-17f5367017f6/public_url",
   },
 ];
 
