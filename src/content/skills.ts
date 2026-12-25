@@ -39,8 +39,6 @@ const technical: SkillGroup[] = [
       { name: "HTML", icon: icons.siHtml5 },
       { name: "CSS", icon: icons.siCss },
       { name: "Tailwind CSS", icon: icons.siTailwindcss },
-      { name: "Vite", icon: icons.siVite },
-      { name: "Responsive design" },
     ],
     note: "ResQNet keeps reports while offline. TabMates installs on a phone. This site is built with Next.js.",
   },
@@ -50,10 +48,8 @@ const technical: SkillGroup[] = [
       { name: "PostgreSQL", icon: icons.siPostgresql },
       { name: "MySQL", icon: icons.siMysql },
       { name: "MongoDB", icon: icons.siMongodb },
-      { name: "PostGIS" },
-      { name: "Flyway", icon: icons.siFlyway },
     ],
-    note: "ResQNet has a 40-table PostGIS schema with migrations.",
+    note: "ResQNet has a 40-table PostgreSQL schema with PostGIS and Flyway migrations.",
   },
   {
     name: "Cloud and DevOps",
@@ -69,32 +65,16 @@ const technical: SkillGroup[] = [
     note: "ResQNet runs six services in one Docker Compose stack. GitHub Actions deploys this site.",
   },
   {
-    name: "Testing",
-    skills: [
-      { name: "JUnit" },
-      { name: "Playwright" },
-      { name: "Vitest", icon: icons.siVitest },
-      { name: "k6", icon: icons.siK6 },
-    ],
-    note: "60 automated tests in ResQNet and nine end-to-end tests in TabMates.",
-  },
-  {
-    name: "Tools",
+    name: "Engineering practice",
     skills: [
       { name: "Git", icon: icons.siGit },
       { name: "GitHub", icon: icons.siGithub },
       { name: "Maven", icon: icons.siApachemaven },
-      { name: "VS Code" },
+      { name: "JUnit" },
+      { name: "Playwright" },
+      { name: "Agile" },
     ],
-  },
-  {
-    name: "AI services",
-    skills: [
-      { name: "Generative AI" },
-      { name: "Prompt design" },
-      { name: "Azure AI" },
-      { name: "Machine learning basics" },
-    ],
+    note: "60 automated tests in ResQNet and nine end-to-end tests in TabMates.",
   },
   {
     name: "Computer science",
@@ -104,12 +84,11 @@ const technical: SkillGroup[] = [
       { name: "Database design" },
       { name: "Operating systems" },
       { name: "Computer networks" },
-      { name: "System design basics" },
     ],
   },
   {
-    name: "Ways of working",
-    skills: [{ name: "Agile" }, { name: "Scrum" }, { name: "Software development life cycle" }, { name: "Debugging" }],
+    name: "AI services",
+    skills: [{ name: "Generative AI" }, { name: "Azure AI" }, { name: "Machine learning" }],
   },
   {
     name: "Personal skills",
