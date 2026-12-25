@@ -1,4 +1,7 @@
-import { credentials, learningPaths, training, type Programme } from "@/content/background";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { certificates, credentials, training, type Partner, type Programme } from "@/content/background";
+import { site } from "@/content/site";
 import { Split } from "./split";
 
 export function Experience() {
@@ -41,22 +44,51 @@ export function Experience() {
           </Split>
 
           <h3 className="title-md mt-[clamp(3rem,5vw,4.5rem)]">Professional certificates</h3>
-          <p className="mt-2 text-muted">LinkedIn Learning paths made with each company, completed in December 2026.</p>
-          <dl className="mt-6 grid gap-x-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {learningPaths.map((path) => (
-              <div key={path.partner} className="border-t border-line py-4">
-                <dt className="font-semibold">{path.partner}</dt>
-                {path.names.map((name) => (
-                  <dd key={name} className="mt-0.5 text-muted">
-                    {name}
-                  </dd>
-                ))}
+          <p className="mt-2 max-w-[68ch] text-muted">
+            Earned on LinkedIn Learning through programmes from GitHub, Microsoft, JetBrains, Docker and other industry
+            partners. Select a certificate to view the original.
+          </p>
+          <div className="mt-9 grid gap-x-[clamp(2.5rem,6vw,5.5rem)] gap-y-10 md:grid-cols-2">
+            {certificates.map((group) => (
+              <div key={group.area}>
+                <h4 className="border-b border-line-strong pb-3 text-lg font-semibold text-accent">{group.area}</h4>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item.name} className="border-b border-line">
+                      <a href={item.url} className="group flex items-center gap-4 py-3">
+                        <PartnerLogo {...item.partner} />
+                        <span className="min-w-0 grow">
+                          <span className="block leading-snug font-semibold decoration-1 underline-offset-4 group-hover:underline">
+                            {item.name}
+                          </span>
+                          <span className="block text-[0.9375rem] text-muted">{item.partner.name}</span>
+                        </span>
+                        <ArrowUpRight
+                          size={20}
+                          aria-hidden="true"
+                          className="shrink-0 text-faint transition-colors group-hover:text-accent"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
-          </dl>
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function PartnerLogo({ name, logo }: Partner) {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid size-10 shrink-0 place-items-center rounded-[9px] border border-line bg-raised font-semibold"
+    >
+      {logo ? <Image src={`${site.logos}/${logo.slug}-dark.svg`} alt="" width={20} height={20} unoptimized /> : name[0]}
+    </span>
   );
 }
 

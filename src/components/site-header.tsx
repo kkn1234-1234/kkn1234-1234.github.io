@@ -93,8 +93,8 @@ export function SiteHeader() {
       </a>
       <div className="shell flex h-16 items-center justify-between gap-6">
         <Link href="/" className="flex min-h-11 items-center gap-3 font-semibold">
-          <Monogram className="h-6 w-auto" />
-          <span className="max-sm:sr-only">{site.name}</span>
+          <Monogram className="h-5 w-auto" />
+          <span className="max-sm:sr-only sm:border-l sm:border-line-strong sm:pl-3">{site.name}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
@@ -133,7 +133,7 @@ export function SiteHeader() {
       >
         <div className="shell flex min-h-full flex-col pb-8">
           <div className="flex h-16 items-center justify-between">
-            <Monogram className="h-6 w-auto" />
+            <Monogram className="h-5 w-auto" />
             <button
               type="button"
               aria-label="Close menu"

@@ -16,7 +16,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/-marla-karthikeyan/",
   github: "https://github.com/kkn1234-1234",
   resume: `${basePath}/resume/Marla-Karthikeyan-Resume.pdf`,
-  skillIcons: `${basePath}/skill-icons`,
+  logos: `${basePath}/logos`,
   tabmatesVideo: `${basePath}/video/tabmates-walkthrough.mp4`,
 } as const;
 
@@ -45,7 +45,14 @@ export const about = {
 
 export const contact = {
   heading: "Let’s talk about software roles",
-  body: "I’m available for full-time software roles from 2027. I’m based in Andhra Pradesh, India, and I’m happy to relocate or work remotely.",
+  body: "I’m looking to join a team that values reliable, well-tested software. If you are hiring, I would welcome the opportunity to discuss the role and how I can contribute.",
+  facts: [
+    { label: "Position", value: "Full-time software developer" },
+    { label: "Focus", value: "Full-stack and backend development" },
+    { label: "Availability", value: "From 2027, after graduation" },
+    { label: "Location", value: "Andhra Pradesh, India" },
+    { label: "Work arrangement", value: "Open to relocation or remote work" },
+  ],
 } as const;
 
 export const navigation = [

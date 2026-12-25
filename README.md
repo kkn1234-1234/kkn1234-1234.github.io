@@ -63,6 +63,10 @@ Overwrite `src/assets/portrait.jpg` with a 4:5 portrait at least 700 pixels wide
 
 Edit `design/social-image.html`. It uses `design/social-demo.png`, a capture of the finished demo. Then capture it at 1200 by 630 and save it as `public/opengraph-image.png`. In Chrome: open DevTools, switch on the device toolbar, set 1200 by 630 at a pixel ratio of 1, then run "Capture screenshot" from the command menu. The alt text is `socialImage` in `src/content/site.ts`.
 
+### Update the logo
+
+The KKN mark is drawn in `src/components/monogram.tsx` and again in `design/social-image.html`, so change both and capture the social image again. Browser tabs use the K alone, from `src/app/icon.svg`. `favicon.ico` (16, 32 and 48 pixels) and `apple-icon.png` (180 pixels, square corners) are rendered from that file.
+
 ## Structure
 
 ```
@@ -167,4 +171,4 @@ Each push to `main` then updates the live site.
 ## Notes
 
 - Screenshots and demos use fictional data.
-- Product logos come from [Simple Icons](https://simpleicons.org) and belong to their owners. The typeface is [Mona Sans](https://github.com/github/mona-sans) under the SIL Open Font License.
+- Product logos come from [Simple Icons](https://simpleicons.org), except Microsoft's, and belong to their owners. The typeface is [Mona Sans](https://github.com/github/mona-sans) under the SIL Open Font License.

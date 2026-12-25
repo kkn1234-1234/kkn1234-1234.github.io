@@ -17,9 +17,7 @@ export function Contact() {
               {contact.heading}
             </h2>
             <p className="lead mt-5 max-w-[46ch] text-muted">{contact.body}</p>
-          </div>
-          <div className={withForm ? "mt-8" : "lg:pt-2"}>
-            <a href={`mailto:${site.email}`} className="link title-md break-all sm:break-normal">
+            <a href={`mailto:${site.email}`} className="link title-md mt-8 inline-block break-all sm:break-normal">
               {site.email}
             </a>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -37,6 +35,17 @@ export function Contact() {
               </a>
             </p>
           </div>
+          <dl className={withForm ? "mt-8" : "lg:pt-2"}>
+            {contact.facts.map((fact) => (
+              <div
+                key={fact.label}
+                className="grid gap-x-6 border-line py-4 not-first:border-t sm:grid-cols-[10rem_minmax(0,1fr)]"
+              >
+                <dt className="text-muted">{fact.label}</dt>
+                <dd className="font-semibold">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         {withForm && <ContactForm email={site.email} />}
       </div>

@@ -34,7 +34,7 @@ function SkillList({ items, large }: { items: Skill[]; large?: boolean }) {
         <li key={skill.name} className={`flex items-center ${large ? "gap-3" : "gap-2"}`}>
           {skill.icon && (
             <Image
-              src={`${site.skillIcons}/${skill.icon.slug}.svg`}
+              src={`${site.logos}/${skill.icon.slug}.svg`}
               alt=""
               width={24}
               height={24}
