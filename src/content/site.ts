@@ -29,7 +29,7 @@ export const socialImage = {
 };
 
 export const hero = {
-  stack: "Java · Spring Boot · React · TypeScript",
+  stack: "Java · Spring Boot · React",
   statement:
     "I build web applications end to end, from secure APIs and databases to the screens people use. I test what I build, and I’m certified by Google Cloud, Microsoft and GitHub.",
   availability: "Available for full-time software roles from 2027",

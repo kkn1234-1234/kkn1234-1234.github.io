@@ -24,7 +24,7 @@ export default function Home() {
             sameAs: [site.linkedin, site.github],
             affiliation: { "@type": "CollegeOrUniversity", name: "Koneru Lakshmaiah Education Foundation" },
             address: { "@type": "PostalAddress", addressRegion: "Andhra Pradesh", addressCountry: "IN" },
-            knowsAbout: ["Full-stack development", "Java", "Spring Boot", "React", "TypeScript", "SQL"],
+            knowsAbout: ["Full-stack development", "Java", "Spring Boot", "React", "SQL"],
           },
         }}
       />

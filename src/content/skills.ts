@@ -8,11 +8,9 @@ const languages: Skill[] = [
   { name: "Java", icon: icons.siOpenjdk },
   { name: "Python", icon: icons.siPython },
   { name: "JavaScript", icon: icons.siJavascript },
-  { name: "TypeScript", icon: icons.siTypescript },
   { name: "SQL" },
   { name: "C", icon: icons.siC },
   { name: "C++", icon: icons.siCplusplus },
-  { name: "Kotlin", icon: icons.siKotlin },
 ];
 
 const technical: SkillGroup[] = [
